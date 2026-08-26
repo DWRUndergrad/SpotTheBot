@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find Your Path — Writing &amp; Rhetoric, UCF</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=Archivo+Black&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  :root{
+    --ink:        #1B1E2B;
+    --paper:      #F2ECDD;
+    --paper-dim:  #E7DFC9;
+    --stamp-red:  #B23A32;
+    --verify-grn: #33654A;
+    --gold:       #C9962B;
+    --line:       rgba(242,236,221,0.18);
+  }
+
+  * { box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'Source Serif 4', serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a{ color: inherit; }
+
+  .wrap{
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  body::before{
+    content:"";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 2px, #fff 2px, #fff 3px);
+    z-index: 0;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding: 60px 0 40px;
+    text-align: center;
+    border-bottom: 1px solid var(--line);
+  }
+  .eyebrow{
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.18em;
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 18px;
+  }
+  .eyebrow::before{ content: "— "; }
+  .eyebrow::after{ content: " —"; }
+  h1{
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(28px, 6vw, 40px);
+    line-height: 1.12;
+    margin: 0 0 16px;
+  }
+  .hero-sub{
+    font-size: 16.5px;
+    color: var(--paper-dim);
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  /* ---------- PROGRAM CARDS ---------- */
+  .programs{
+    padding: 40px 0 8px;
+  }
+
+  .program-card{
+    position: relative;
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 3px;
+    padding: 28px 26px 26px;
+    margin: 0 0 36px;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.28);
+  }
+
+  .program-card::before{
+    content: attr(data-tag);
+    position: absolute;
+    top: -11px;
+    left: 20px;
+    background: var(--ink);
+    color: var(--gold);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    padding: 3px 9px;
+    border-radius: 2px;
+  }
+
+  .program-title{
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 21px;
+    line-height: 1.25;
+    margin: 8px 0 12px;
+  }
+
+  .program-hook{
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0 0 16px;
+  }
+
+  .program-highlight{
+    font-family: 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 14px;
+    line-height: 1.55;
+    margin: 0 0 18px;
+    padding-left: 14px;
+    border-left: 2px solid var(--stamp-red);
+    color: rgba(27,30,43,0.8);
+  }
+
+  .career-tags{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 20px;
+  }
+  .career-tag{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: rgba(27,30,43,0.65);
+    border: 1px dashed rgba(27,30,43,0.3);
+    padding: 5px 10px;
+    border-radius: 2px;
+  }
+
+  .program-link{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 1px;
+  }
+  .program-link::after{ content: "→"; }
+
+  /* ---------- CLOSING ---------- */
+  .closing{
+    padding: 24px 0 56px;
+    text-align: center;
+  }
+  .closing p{
+    color: var(--paper-dim);
+    font-size: 15.5px;
+    max-width: 460px;
+    margin: 0 auto 24px;
+  }
+  .btn{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    color: var(--ink);
+    background: var(--paper);
+    padding: 13px 20px;
+    border-radius: 2px;
+    border: 1px solid var(--paper);
+    transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+  }
+  .btn:hover{
+    background: transparent;
+    color: var(--paper);
+    transform: translateX(2px);
+  }
+  .btn::after{ content: "→"; }
+
+  footer{
+    padding: 0 0 48px;
+    text-align: center;
+  }
+  footer .mark{
+    font-family: 'Special Elite', monospace;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">Department of Writing &amp; Rhetoric · UCF</div>
+    <h1>Find your path.</h1>
+    <p class="hero-sub">Major, minor, or certificate — however deep you want to go, there's a way in.</p>
+  </header>
+
+  <section class="programs">
+
+    <div class="program-card" data-tag="Major">
+      <h2 class="program-title">Writing and Rhetoric, B.A.</h2>
+      <p class="program-hook">Every field needs people who can turn complicated information into something clear, credible, and persuasive — but very few degrees teach that as a discipline in its own right.</p>
+      <p class="program-highlight">A career-focused sequence. Every student completes a required internship and builds a professional portfolio from real work before graduating.</p>
+      <div class="career-tags">
+        <span class="career-tag">Content Strategist</span>
+        <span class="career-tag">UX Writer</span>
+        <span class="career-tag">Editor</span>
+        <span class="career-tag">Marketing Writer</span>
+        <span class="career-tag">Lawyer (post-grad)</span>
+      </div>
+      <p class="program-highlight">"I loved the versatile nature of the major and how it allowed me to learn more." — Aislinn L.</p>
+      <a class="program-link" href="https://www.ucf.edu/degree/writing-and-rhetoric-ba/" target="_blank" rel="noopener">See full details</a>
+    </div>
+
+    <div class="program-card" data-tag="Minor">
+      <h2 class="program-title">Writing and Rhetoric Minor</h2>
+      <p class="program-hook">Whatever you're majoring in, the ability to write clearly, persuade credibly, and adapt your communication to different audiences transfers directly into your field — and very few minors teach that as a discipline in its own right.</p>
+      <p class="program-highlight">First program of its kind in Florida with a dedicated writing and rhetoric curriculum, not just a handful of writing electives.</p>
+      <div class="career-tags">
+        <span class="career-tag">Technical Writer</span>
+        <span class="career-tag">Content Strategist</span>
+        <span class="career-tag">UX Writer</span>
+        <span class="career-tag">Grant Writer</span>
+        <span class="career-tag">Paralegal</span>
+      </div>
+      <a class="program-link" href="https://www.ucf.edu/degree/writing-and-rhetoric-minor/" target="_blank" rel="noopener">See full details</a>
+    </div>
+
+    <div class="program-card" data-tag="Certificate">
+      <h2 class="program-title">Public &amp; Professional Writing</h2>
+      <p class="program-hook">Most jobs — regardless of field — eventually require someone who can write a clear proposal, a persuasive report, or a piece of workplace communication that actually lands. This certificate is built specifically around that need.</p>
+      <p class="program-highlight">A fast, focused add-on to any degree — a compact credential that signals real communication skill without the time commitment of a full minor or major.</p>
+      <div class="career-tags">
+        <span class="career-tag">Communications Coordinator</span>
+        <span class="career-tag">Technical Writer</span>
+        <span class="career-tag">PR Specialist</span>
+        <span class="career-tag">Policy Writer</span>
+      </div>
+      <a class="program-link" href="https://www.ucf.edu/degree/public-and-professional-writing-certificate/" target="_blank" rel="noopener">See full details</a>
+    </div>
+
+    <div class="program-card" data-tag="Certificate">
+      <h2 class="program-title">Medical Writing &amp; Rhetoric</h2>
+      <p class="program-hook">Medical and scientific information is only useful if it's communicated clearly — to patients, to regulators, to the public, and to other researchers. Very few programs train students specifically to do that translation work. This one does.</p>
+      <p class="program-highlight">Grounded in disability studies — a lens most medical writing programs don't offer, preparing students to write and advocate with vulnerable populations in mind.</p>
+      <div class="career-tags">
+        <span class="career-tag">Medical Writer</span>
+        <span class="career-tag">Regulatory Writer</span>
+        <span class="career-tag">Health Journalist</span>
+        <span class="career-tag">Grant Writer</span>
+      </div>
+      <a class="program-link" href="https://www.ucf.edu/degree/medical-writing-rhetoric-certificate/" target="_blank" rel="noopener">See full details</a>
+    </div>
+
+    <div class="program-card" data-tag="Certificate">
+      <h2 class="program-title">AI, Big Data &amp; Human Impacts</h2>
+      <p class="program-hook">Building AI systems is a technical problem. Understanding what those systems do to the people, institutions, and societies that use them is a different problem entirely — and it's the one this certificate is built around.</p>
+      <p class="program-highlight">Complements technical AI training rather than competing with it — giving technical students the ethical and human-impact literacy pure technical training doesn't cover.</p>
+      <div class="career-tags">
+        <span class="career-tag">AI Ethics Analyst</span>
+        <span class="career-tag">UX Researcher</span>
+        <span class="career-tag">Tech Policy Analyst</span>
+        <span class="career-tag">AI Product Manager</span>
+      </div>
+      <a class="program-link" href="https://www.ucf.edu/degree/artificial-intelligence-big-data-and-human-impacts-undergraduate-certificate/" target="_blank" rel="noopener">See full details</a>
+    </div>
+
+  </section>
+
+  <section class="closing">
+    <p>Curious what specific courses look like?</p>
+    <a class="btn" href="browse_courses.html">Explore courses by interest</a>
+  </section>
+
+  <footer>
+    <div class="mark">Department of Writing &amp; Rhetoric</div>
+  </footer>
+
+</div>
+
+</body>
+</html>

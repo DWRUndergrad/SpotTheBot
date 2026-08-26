@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Literacy in the Curriculum — Writing &amp; Rhetoric, UCF</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=Archivo+Black&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  :root{
+    --ink:        #1B1E2B;
+    --ink-soft:   #2B2F42;
+    --paper:      #F2ECDD;
+    --paper-dim:  #E7DFC9;
+    --stamp-red:  #B23A32;
+    --verify-grn: #33654A;
+    --gold:       #C9962B;
+    --line:       rgba(242,236,221,0.18);
+  }
+
+  * { box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'Source Serif 4', serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a{ color: inherit; }
+
+  .wrap{
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  body::before{
+    content:"";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 2px, #fff 2px, #fff 3px);
+    z-index: 0;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position: relative;
+    padding: 64px 0 48px;
+    text-align: center;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .eyebrow{
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.18em;
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 18px;
+  }
+  .eyebrow::before{ content: "— "; }
+  .eyebrow::after{ content: " —"; }
+
+  .stamp{
+    display: inline-block;
+    font-family: 'Special Elite', monospace;
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 3px solid var(--gold);
+    border-radius: 4px;
+    padding: 6px 16px;
+    transform: rotate(-3deg);
+    margin-bottom: 24px;
+    max-width: 320px;
+    text-align: center;
+    line-height: 1.35;
+  }
+
+  h1{
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(30px, 6.5vw, 44px);
+    line-height: 1.12;
+    margin: 0 0 20px;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-sub{
+    font-size: 17px;
+    color: var(--paper-dim);
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  /* ---------- INTRO ---------- */
+  .intro{
+    padding: 44px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .intro p{
+    font-size: 16.5px;
+    color: var(--paper-dim);
+    max-width: 520px;
+    margin: 0 0 14px;
+  }
+  .intro p:last-child{ margin-bottom: 0; }
+  .intro strong{ color: var(--paper); }
+
+  /* ---------- COURSE CARDS ---------- */
+  .courses{
+    padding: 12px 0 8px;
+  }
+
+  .course-card{
+    position: relative;
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 3px;
+    padding: 26px 26px 24px;
+    margin: 28px 0;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.28);
+  }
+
+  .course-card::before{
+    content: attr(data-tag);
+    position: absolute;
+    top: -11px;
+    left: 20px;
+    background: var(--ink);
+    color: var(--gold);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    padding: 3px 9px;
+    border-radius: 2px;
+  }
+
+  .course-title{
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 19px;
+    margin: 6px 0 4px;
+  }
+  .course-code{
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--stamp-red);
+    font-size: 13px;
+    letter-spacing: 0.03em;
+  }
+
+  .course-evidence{
+    font-family: 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 14.5px;
+    line-height: 1.6;
+    margin: 14px 0 4px;
+    padding-left: 14px;
+    border-left: 2px solid rgba(27,30,43,0.2);
+  }
+
+  .course-attribution{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    color: rgba(27,30,43,0.55);
+    padding-left: 16px;
+    margin: 0 0 14px;
+  }
+
+  .verdict-line{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Special Elite', monospace;
+    font-size: 12px;
+    letter-spacing: 0.03em;
+    color: var(--verify-grn);
+  }
+  .verdict-line::before{ content: "✓"; font-weight: bold; }
+
+  /* ---------- CLOSING ---------- */
+  .closing{
+    padding: 48px 0 56px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+  }
+  .closing p{
+    color: var(--paper-dim);
+    font-size: 16px;
+    max-width: 460px;
+    margin: 0 auto 24px;
+  }
+
+  .btn{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    color: var(--ink);
+    background: var(--paper);
+    padding: 13px 20px;
+    border-radius: 2px;
+    border: 1px solid var(--paper);
+    transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+  }
+  .btn:hover{
+    background: transparent;
+    color: var(--paper);
+    transform: translateX(2px);
+  }
+  .btn::after{ content: "→"; }
+
+  footer{
+    padding: 32px 0 48px;
+    text-align: center;
+  }
+  footer .mark{
+    font-family: 'Special Elite', monospace;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">Department of Writing &amp; Rhetoric · UCF</div>
+    <div class="stamp">AI is fluent. Are you critical?</div>
+    <h1>AI literacy isn't a one-class conversation.</h1>
+    <p class="hero-sub">Explore four courses where Writing &amp; Rhetoric students learn to question, analyze, and work critically with AI.</p>
+  </header>
+
+  <section class="intro">
+    <p>Every Writing &amp; Rhetoric student graduates knowing how to work with AI critically — not just how to use it, but when to trust it, when to question it, and how it's changing the way people read, write, and communicate.</p>
+    <p>That's not one class. It's a skill we build into several courses, each from a different angle. Here's where it actually shows up on the syllabus.</p>
+  </section>
+
+  <section class="courses">
+
+    <div class="course-card" data-tag="EXHIBIT A">
+      <div class="course-code">ENC 3600</div>
+      <div class="course-title">Literacies of Artificial Intelligence</div>
+      <div class="course-evidence">"Explores evolving definitions of AI literacy; examines core concepts and constructs that impact literate use of AI within civic, professional, and academic spheres."</div>
+      <div class="verdict-line">A core course for the AI, Big Data &amp; Human Impacts certificate</div>
+    </div>
+
+    <div class="course-card" data-tag="EXHIBIT B">
+      <div class="course-code">ENC 3417</div>
+      <div class="course-title">Literacy and Technology</div>
+      <div class="course-evidence">Students "identify and synthesize key conversations, debates, and issues related to... digital literacies, A.I. literacy, multiliteracies, and others" — with a full module dedicated to AI &amp; Literacy.</div>
+      <div class="course-attribution">— Dr. Joel Schneier, course syllabus</div>
+      <div class="verdict-line">Named outcome + dedicated unit</div>
+    </div>
+
+    <div class="course-card" data-tag="EXHIBIT C">
+      <div class="course-code">ENC 3250</div>
+      <div class="course-title">Professional Writing</div>
+      <div class="course-evidence">Major Project 2 has students compare the quality and usefulness of AI-generated summaries, then reflect on where GenAI actually helps — and where it doesn't — in professional writing.</div>
+      <div class="course-attribution">— Emily Proulx, course syllabus</div>
+      <div class="verdict-line">Hands-on, not hypothetical</div>
+    </div>
+
+    <div class="course-card" data-tag="EXHIBIT D">
+      <div class="course-code">ENC 4416</div>
+      <div class="course-title">Writing in Digital Environments</div>
+      <div class="course-evidence">Students "negotiate the use of and engagement with Artificial Intelligence, with specific attention to the humanistic concerns" — algorithmic bias, prompt engineering, and AI literacies for digital spaces.</div>
+      <div class="verdict-line">Covers algorithmic bias, prompt engineering, and AI ethics</div>
+    </div>
+
+  </section>
+
+  <section class="closing">
+    <p>Every one of these counts toward the Writing &amp; Rhetoric major — and most fit easily as electives if you're majoring in something else.</p>
+    <a class="btn" href="#">Browse all Writing &amp; Rhetoric courses</a>
+  </section>
+
+  <footer>
+    <div class="mark">Department of Writing &amp; Rhetoric</div>
+  </footer>
+
+</div>
+
+</body>
+</html>

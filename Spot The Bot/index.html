@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spot the Bot — Writing &amp; Rhetoric, UCF</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=Archivo+Black&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  :root{
+    --ink:        #1B1E2B;
+    --ink-soft:   #2B2F42;
+    --paper:      #F2ECDD;
+    --paper-dim:  #E7DFC9;
+    --stamp-red:  #B23A32;
+    --verify-grn: #33654A;
+    --gold:       #C9962B;
+    --line:       rgba(242,236,221,0.18);
+  }
+
+  * { box-sizing: border-box; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'Source Serif 4', serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a{ color: inherit; }
+
+  .wrap{
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* faint paper-grain / case-file texture */
+  body::before{
+    content:"";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 2px, #fff 2px, #fff 3px);
+    z-index: 0;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position: relative;
+    padding: 72px 0 56px;
+    text-align: center;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .eyebrow{
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.18em;
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 18px;
+  }
+
+  .eyebrow::before, .eyebrow::after{
+    content: "— ";
+  }
+  .eyebrow::after{ content: " —"; }
+
+  .stamp{
+    display: inline-block;
+    font-family: 'Special Elite', monospace;
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--stamp-red);
+    border: 3px solid var(--stamp-red);
+    border-radius: 4px;
+    padding: 6px 16px;
+    transform: rotate(-4deg);
+    margin-bottom: 26px;
+    box-shadow: 0 0 0 1px rgba(178,58,50,0.25);
+    animation: stampIn 0.5s ease-out 0.15s both;
+  }
+
+  @keyframes stampIn{
+    from{ opacity:0; transform: rotate(-4deg) scale(1.5); }
+    to{ opacity:1; transform: rotate(-4deg) scale(1); }
+  }
+
+  h1{
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(34px, 7vw, 52px);
+    line-height: 1.05;
+    margin: 0 0 20px;
+    letter-spacing: -0.01em;
+  }
+
+  h1 span{
+    color: var(--gold);
+  }
+
+  .hero-sub{
+    font-size: 17px;
+    color: var(--paper-dim);
+    max-width: 460px;
+    margin: 0 auto;
+  }
+
+  /* ---------- EVIDENCE CARD (sample strip under hero) ---------- */
+  .evidence{
+    margin: 40px auto 0;
+    max-width: 420px;
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 2px;
+    padding: 22px 24px 20px;
+    text-align: left;
+    position: relative;
+    transform: rotate(1.2deg);
+    box-shadow: 0 14px 30px rgba(0,0,0,0.35);
+  }
+
+  .evidence-tag{
+    position: absolute;
+    top: -11px;
+    left: 20px;
+    background: var(--ink);
+    color: var(--gold);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    padding: 3px 8px;
+    border-radius: 2px;
+    transition: opacity 0.2s ease;
+  }
+
+  .evidence p{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13.5px;
+    line-height: 1.6;
+    margin: 6px 0 14px;
+  }
+
+  .verdict{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Special Elite', monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.05em;
+    color: var(--verify-grn);
+    border-top: 1px dashed rgba(27,30,43,0.25);
+    padding-top: 12px;
+  }
+  .verdict::before{ content: "✓"; font-weight: bold; }
+  .verdict.bot{ color: var(--stamp-red); }
+  .verdict.bot::before{ content: "✕"; }
+
+  #evidence-quote, #evidence-verdict, #evidence-tag, #headline, #hero-sub{
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  #evidence-quote.in, #evidence-verdict.in, #evidence-tag.in, #headline.in, #hero-sub.in{
+    opacity: 1;
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section{
+    position: relative;
+    padding: 56px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .tab{
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: var(--gold);
+    padding: 4px 10px;
+    border-radius: 2px;
+    margin-bottom: 18px;
+  }
+
+  h2{
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(22px, 4.5vw, 30px);
+    line-height: 1.15;
+    margin: 0 0 16px;
+    max-width: 480px;
+  }
+
+  section p.body-text{
+    color: var(--paper-dim);
+    font-size: 16.5px;
+    max-width: 480px;
+    margin: 0 0 26px;
+  }
+
+  .btn{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    color: var(--ink);
+    background: var(--paper);
+    padding: 13px 20px;
+    border-radius: 2px;
+    border: 1px solid var(--paper);
+    transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+  }
+  .btn:hover{
+    background: transparent;
+    color: var(--paper);
+    transform: translateX(2px);
+  }
+  .btn::after{ content: "→"; }
+
+  /* Course list */
+  .course-list{
+    list-style: none;
+    margin: 0 0 26px;
+    padding: 0;
+    max-width: 480px;
+    border-top: 1px solid var(--line);
+  }
+  .course-list li{
+    display: flex;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .course-code{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--gold);
+    white-space: nowrap;
+    padding-top: 2px;
+  }
+  .course-name{
+    font-size: 15.5px;
+    color: var(--paper);
+  }
+  .course-name small{
+    display: block;
+    color: var(--paper-dim);
+    font-size: 13px;
+    margin-top: 3px;
+  }
+
+  /* Portfolio strip */
+  .file-tags{
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 0 0 26px;
+  }
+  .file-tag{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--paper-dim);
+    border: 1px dashed var(--line);
+    padding: 8px 12px;
+    border-radius: 2px;
+  }
+
+  /* Raffle / email */
+  .signup{
+    display: flex;
+    gap: 10px;
+    max-width: 420px;
+    flex-wrap: wrap;
+  }
+  .signup input{
+    flex: 1;
+    min-width: 200px;
+    font-family: 'Source Serif 4', serif;
+    font-size: 15px;
+    padding: 13px 14px;
+    background: var(--ink-soft);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    color: var(--paper);
+  }
+  .signup input::placeholder{ color: rgba(242,236,221,0.4); }
+  .signup button{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.03em;
+    background: var(--stamp-red);
+    color: var(--paper);
+    border: none;
+    padding: 0 22px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: filter 0.15s ease;
+  }
+  .signup button:hover{ filter: brightness(1.12); }
+  .signup button:disabled{ opacity: 0.6; cursor: default; }
+
+  .signup-msg{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    margin-top: 14px;
+    min-height: 1.2em;
+  }
+  .signup-msg.success{ color: var(--verify-grn); }
+  .signup-msg.error{ color: var(--stamp-red); }
+
+  .raffle-note{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--paper-dim);
+    margin-top: 12px;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding: 40px 0 56px;
+    text-align: center;
+  }
+  footer .mark{
+    font-family: 'Special Elite', monospace;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  footer .links{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--paper-dim);
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    row-gap: 8px;
+    gap: 18px;
+  }
+
+  /* reveal-on-scroll */
+  .reveal{
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.in{
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity: 1; transform: none; transition: none; }
+    .stamp{ animation: none; }
+  }
+
+  @media (max-width: 480px){
+    .hero{ padding: 56px 0 44px; }
+    .evidence{ transform: rotate(0.6deg); }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="eyebrow">Department of Writing &amp; Rhetoric · UCF</div>
+    <div class="stamp">Case closed</div>
+    <h1 id="headline">Another one for <span>the case file.</span></h1>
+    <p class="hero-sub" id="hero-sub">That instinct for tone, rhythm, and tells is exactly what we teach. Here's where it goes next.</p>
+
+    <div class="evidence">
+      <div class="evidence-tag" id="evidence-tag">SAMPLE #04</div>
+      <p id="evidence-quote">"not to be dramatic but I think my thesis statement just had an existential crisis and so did I"</p>
+      <div class="verdict" id="evidence-verdict">CONFIRMED HUMAN — DWR Capstone student</div>
+    </div>
+  </header>
+
+  <!-- SECTION 1 -->
+  <section class="reveal">
+    <span class="tab">Evidence 01</span>
+    <h2>What just happened</h2>
+    <p class="body-text">You just tried to tell human writing from AI writing. Turns out, it's harder than it looks—and knowing what to do when you can't tell is where Writing &amp; Rhetoric comes in. In our courses, you'll learn to read, write, and think critically about language in a world full of both.</p>
+    <a class="btn" href="ai_literacy_curriculum.html">See what AI literacy looks like in our curriculum</a>
+  </section>
+
+  <!-- SECTION 2 -->
+  <section class="reveal">
+    <span class="tab">Evidence 02</span>
+    <h2>AI is only part of the story</h2>
+    <ul class="course-list">
+      <li>
+        <span class="course-code">ENC 4212</span>
+        <span class="course-name">Professional Editing
+          <small>Editing skills for any career — especially publishing</small>
+        </span>
+      </li>
+      <li>
+        <span class="course-code">ENC 3383</span>
+        <span class="course-name">Disability Studies in Writing and Rhetoric
+          <small>Rhetoric, identity, and embodiment through public writing</small>
+        </span>
+      </li>
+      <li>
+        <span class="course-code">ENC 3375</span>
+        <span class="course-name">Rhetoric in Popular Culture
+          <small>Past topics: fantasy football, Taylor Swift, Lady Gaga, anime</small>
+        </span>
+      </li>
+    </ul>
+    <a class="btn" href="browse_courses.html">Browse all Writing &amp; Rhetoric courses</a>
+  </section>
+
+  <!-- SECTION 3 -->
+  <section class="reveal">
+    <span class="tab">Evidence 03</span>
+    <h2>See real student work</h2>
+    <p class="body-text">Curious what a Writing &amp; Rhetoric portfolio actually looks like? Several of the "human" samples in today's game were pulled straight from real coursework.</p>
+    <a class="btn" href="student_work.html">Don't take our word for it</a>
+  </section>
+
+  <!-- SECTION 4 -->
+  <section class="reveal">
+    <span class="tab">Evidence 04</span>
+    <h2>Find your path</h2>
+    <p class="body-text">Ready to commit, or just want to pair it with what you're already studying? See the major, minor, and certificates side by side.</p>
+    <a class="btn" href="more_than_a_major.html">See your options</a>
+  </section>
+
+  <!-- SECTION 5 -->
+  <section class="reveal">
+    <span class="tab">Evidence 05</span>
+    <h2>Talk to an advisor</h2>
+    <p class="body-text">Leave your email and one of our advisors will reach out to help you find the right fit — major, minor, or certificate.</p>
+    <form class="signup" id="advisor-form" action="https://formspree.io/f/xgawgpje" method="POST">
+      <input type="email" name="email" placeholder="knightsemail@ucf.edu" required>
+      <button type="submit">Get in touch</button>
+    </form>
+    <div class="signup-msg" id="signup-msg"></div>
+  </section>
+
+  <footer>
+    <div class="mark">Department of Writing &amp; Rhetoric</div>
+    <div class="links">
+      <a href="https://www.instagram.com/ucfwritingandrhetoric/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/UCFDWR" target="_blank" rel="noopener">Facebook</a>
+      <a href="mailto:dwradvising@ucf.edu">Email</a>
+      <a href="https://cah.ucf.edu/writingrhetoric/" target="_blank" rel="noopener">Website</a>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  // Pool of real/AI samples shown at the table. Each entry drives the
+  // hero quote, the verdict line, and which headline variant appears —
+  // a different one is picked at random every time the page loads, so
+  // it feels tied to "another card from today's deck."
+  const samples = [
+    {
+      id: "01",
+      quote: "I mean I can do it lol but I wish somebody had told me yesterday because I already made plans for tonight 😭",
+      verdict: "BUSTED: BOT — casual tone, emoji, mild complaint... still a bot",
+      type: "bot"
+    },
+    {
+      id: "02",
+      quote: "I hadn't really thought about it this way until I read your post, especially the part about who gets to decide what counts as 'normal.' I think that's where the reading gets more complicated for me.",
+      verdict: "BUSTED: BOT — thoughtful, specific-sounding class discussion reply",
+      type: "bot"
+    },
+    {
+      id: "03",
+      quote: "Was skeptical because honestly the pictures made it look kind of cheap, but I was wrong. It's surprisingly sturdy and the zipper doesn't catch at all, which was my main concern.",
+      verdict: "BUSTED: BOT — a review with real-sounding specifics, still a bot",
+      type: "bot"
+    },
+    {
+      id: "04",
+      quote: "Hi! Just circling back on this because I realized I never actually answered your question — sorry about that. Thursday should work for me. I'm pretty flexible after 2.",
+      verdict: "BUSTED: BOT — a scheduling email with a self-aware apology built in",
+      type: "bot"
+    },
+    {
+      id: "05",
+      quote: "Maybe I'm in the minority here but I actually liked the ending? Not saying it was perfect, because there were definitely parts that dragged, but I thought the last 20 minutes made the whole thing click.",
+      verdict: "BUSTED: BOT — hedged opinion, contrarian framing, still a bot",
+      type: "bot"
+    },
+    {
+      id: "06",
+      quote: "wait are we supposed to have the whole thing done by friday or just our individual sections?? because i have apparently been operating under a VERY different understanding of what's happening lol",
+      verdict: "BUSTED: BOT — group-chat panic, lowercase typing, caps for emphasis... still a bot",
+      type: "bot"
+    }
+  ];
+
+  // Headline + subtitle pairs — rotate together, independent of which
+  // evidence sample gets shown below. None of these repeat their own
+  // subtitle's wording, so the pairing never reads as redundant.
+  const heroCopy = [
+    {
+      headline: 'There was more <span>happening there.</span>',
+      subtitle: "You weren't just guessing human or AI. You were analyzing language, credibility, audience, and persuasion. That's Writing & Rhetoric."
+    },
+    {
+      headline: "There's more <span>to it than that.</span>",
+      subtitle: "Spotting the difference was only the beginning. Learning how language builds trust, shapes decisions, and moves people? That's Writing & Rhetoric."
+    },
+    {
+      headline: 'It goes <span>deeper than detection.</span>',
+      subtitle: "AI literacy isn't about spotting the bot. It's knowing how to question what you read, trace credibility, and understand how language persuades. We teach that."
+    },
+    {
+      headline: "There's a word <span>for what you just did.</span>",
+      subtitle: "The skills you just used have a name \u2014 and you can get a degree in them. Welcome to Writing & Rhetoric."
+    },
+    {
+      headline: "You've got <span>sharp instincts.</span>",
+      subtitle: "Good instincts, detective. But the real question isn't who wrote it \u2014 it's how language earned your trust. That's where Writing & Rhetoric comes in."
+    },
+    {
+      headline: 'Not so <span>fast.</span>',
+      subtitle: "Case closed? Not quite. Who wrote it matters less than how it persuaded you. Writing & Rhetoric teaches you to investigate the language shaping what we believe and do."
+    },
+    {
+      headline: 'That was just <span>practice.</span>',
+      subtitle: "Human or AI was the game. Rhetorical judgment is the skill. Learn to analyze credibility, evidence, audience, and persuasion in a world where authorship isn't always obvious."
+    }
+  ];
+
+  const copyPick = heroCopy[Math.floor(Math.random() * heroCopy.length)];
+  const pick = samples[Math.floor(Math.random() * samples.length)];
+
+  const headlineEl = document.getElementById('headline');
+  const subEl = document.getElementById('hero-sub');
+  const tagEl = document.getElementById('evidence-tag');
+  const quoteEl = document.getElementById('evidence-quote');
+  const verdictEl = document.getElementById('evidence-verdict');
+
+  headlineEl.innerHTML = copyPick.headline;
+  subEl.textContent = copyPick.subtitle;
+  tagEl.textContent = `SAMPLE #${pick.id}`;
+  quoteEl.textContent = `"${pick.quote}"`;
+  verdictEl.textContent = pick.verdict;
+  verdictEl.classList.toggle('bot', pick.type === 'bot');
+
+  requestAnimationFrame(() => {
+    [headlineEl, subEl, tagEl, quoteEl, verdictEl].forEach(el => el.classList.add('in'));
+  });
+
+  const items = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  items.forEach(el => io.observe(el));
+
+  // Advisor sign-up form — submits to Formspree without leaving the page.
+  // See setup notes in the HTML comment above the <form> element.
+  const advisorForm = document.getElementById('advisor-form');
+  const signupMsg = document.getElementById('signup-msg');
+
+  advisorForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const button = advisorForm.querySelector('button');
+    const originalText = button.textContent;
+    button.disabled = true;
+    button.textContent = 'Sending…';
+    signupMsg.textContent = '';
+    signupMsg.className = 'signup-msg';
+
+    try {
+      const response = await fetch(advisorForm.action, {
+        method: 'POST',
+        body: new FormData(advisorForm),
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (response.ok) {
+        signupMsg.textContent = "Thanks! An advisor will be in touch soon.";
+        signupMsg.classList.add('success');
+        advisorForm.reset();
+      } else {
+        throw new Error('Submission failed');
+      }
+    } catch (err) {
+      signupMsg.innerHTML = 'Something went wrong — email us directly at <a href="mailto:dwradvising@ucf.edu" style="text-decoration:underline;">dwradvising@ucf.edu</a>.';
+      signupMsg.classList.add('error');
+    } finally {
+      button.disabled = false;
+      button.textContent = originalText;
+    }
+  });
+</script>
+
+</body>
+</html>
