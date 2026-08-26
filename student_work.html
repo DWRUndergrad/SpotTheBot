@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Work — Writing &amp; Rhetoric, UCF</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=Archivo+Black&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  :root{
+    --ink:        #1B1E2B;
+    --paper:      #F2ECDD;
+    --paper-dim:  #E7DFC9;
+    --stamp-red:  #B23A32;
+    --verify-grn: #33654A;
+    --gold:       #C9962B;
+    --line:       rgba(242,236,221,0.18);
+  }
+
+  * { box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'Source Serif 4', serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a{ color: inherit; }
+
+  .wrap{
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  body::before{
+    content:"";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 2px, #fff 2px, #fff 3px);
+    z-index: 0;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding: 60px 0 40px;
+    text-align: center;
+    border-bottom: 1px solid var(--line);
+  }
+  .eyebrow{
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.18em;
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 18px;
+  }
+  .eyebrow::before{ content: "— "; }
+  .eyebrow::after{ content: " —"; }
+  h1{
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(28px, 6vw, 40px);
+    line-height: 1.12;
+    margin: 0 0 16px;
+  }
+  .hero-sub{
+    font-size: 16.5px;
+    color: var(--paper-dim);
+    max-width: 460px;
+    margin: 0 auto;
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  .section{
+    padding: 44px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .section:last-of-type{ border-bottom: none; }
+  .sec-tab{
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: var(--gold);
+    padding: 4px 10px;
+    border-radius: 2px;
+    margin-bottom: 14px;
+  }
+  .sec-title{
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(22px, 4.5vw, 30px);
+    margin: 0 0 10px;
+  }
+  .sec-desc{
+    color: var(--paper-dim);
+    font-size: 15.5px;
+    max-width: 480px;
+    margin: 0 0 28px;
+  }
+
+  /* ---------- VIDEO GRID ---------- */
+  .video-grid{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  @media (min-width: 560px){
+    .video-grid{ grid-template-columns: 1fr 1fr; }
+  }
+  .video-slot{
+    aspect-ratio: 16 / 9;
+    background: var(--paper);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .video-slot iframe{
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+  .video-placeholder{
+    color: var(--ink);
+    text-align: center;
+    padding: 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .video-placeholder .play-icon{
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--stamp-red);
+    color: var(--paper);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+    font-size: 16px;
+  }
+  .video-caption{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--paper-dim);
+    margin-top: 8px;
+  }
+
+  /* ---------- PROJECT CARDS ---------- */
+  .project-card{
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 3px;
+    overflow: hidden;
+    margin: 0 0 28px;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.28);
+  }
+  .project-image{
+    aspect-ratio: 16 / 10;
+    background: repeating-linear-gradient(
+      45deg, rgba(27,30,43,0.06), rgba(27,30,43,0.06) 10px,
+      rgba(27,30,43,0.02) 10px, rgba(27,30,43,0.02) 20px
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 2px solid var(--gold);
+  }
+  .project-image img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .project-image span{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(27,30,43,0.4);
+  }
+  .project-body{
+    padding: 22px 24px 24px;
+  }
+  .project-tag{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--stamp-red);
+    margin-bottom: 8px;
+  }
+  .project-title{
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 18px;
+    margin: 0 0 6px;
+    line-height: 1.25;
+  }
+  .project-byline{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: rgba(27,30,43,0.55);
+    margin-bottom: 12px;
+  }
+  .project-desc{
+    font-size: 14.5px;
+    line-height: 1.6;
+    margin: 0 0 16px;
+  }
+  .project-link{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 1px;
+  }
+  .project-link::after{ content: "→"; }
+
+  /* ---------- CLOSING ---------- */
+  .closing{
+    padding: 44px 0 56px;
+    text-align: center;
+  }
+  .closing p{
+    color: var(--paper-dim);
+    font-size: 15.5px;
+    max-width: 440px;
+    margin: 0 auto 24px;
+  }
+  .btn{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    color: var(--ink);
+    background: var(--paper);
+    padding: 13px 20px;
+    border-radius: 2px;
+    border: 1px solid var(--paper);
+    transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+  }
+  .btn:hover{
+    background: transparent;
+    color: var(--paper);
+    transform: translateX(2px);
+  }
+  .btn::after{ content: "→"; }
+
+  footer{
+    padding: 0 0 48px;
+    text-align: center;
+  }
+  footer .mark{
+    font-family: 'Special Elite', monospace;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">Department of Writing &amp; Rhetoric · UCF</div>
+    <h1>Don't take our word for it.</h1>
+    <p class="hero-sub">Hear from students directly, then see what they've actually made.</p>
+  </header>
+
+  <!-- VIDEOS -->
+  <section class="section">
+    <span class="sec-tab">In Their Words</span>
+    <h2 class="sec-title">Hear it from them.</h2>
+    <p class="sec-desc">Students on what they study, what surprised them, and what they've learned in Writing &amp; Rhetoric.</p>
+
+    <div class="video-grid">
+      <!--
+        REPLACE EACH PLACEHOLDER BELOW WITH A REAL EMBED ONCE VIDEOS ARE READY.
+
+        YouTube (unlisted is fine):
+          <iframe src="https://www.youtube.com/embed/VIDEO_ID" allowfullscreen></iframe>
+
+        Google Drive (file must be shared as "Anyone with the link can view"):
+          <iframe src="https://drive.google.com/file/d/FILE_ID/preview" allow="autoplay"></iframe>
+      -->
+      <div class="video-slot">
+        <iframe src="https://drive.google.com/file/d/1DQgNTCQh-aC8L1T9zTLPu8maAPZr8L2B/preview" allow="autoplay" allowfullscreen></iframe>
+      </div>
+      <div class="video-slot">
+        <iframe src="https://drive.google.com/file/d/1K4dTCC0e5BkSuln0-mp8rmhJgnY9yCuU/preview" allow="autoplay" allowfullscreen></iframe>
+      </div>
+    </div>
+    <div class="video-caption">More student voices, more perspectives — check back as we add them.</div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section">
+    <span class="sec-tab">The Proof</span>
+    <h2 class="sec-title">Now see what they make.</h2>
+    <p class="sec-desc">Research. Multimedia projects. Publications. Professional portfolios. See what happens when students put those skills to work.</p>
+
+    <div class="project-card">
+      <div class="project-image"><img src="images/patel-adhd.jpg" alt="ADHD(e)-Classified webcomic by Khushi Patel" onerror="this.parentElement.innerHTML='&lt;span&gt;Screenshot coming soon&lt;/span&gt;'"></div>
+      <div class="project-body">
+        <div class="project-tag">Convergence Rhetoric · Vol. 9, Issue 1</div>
+        <h3 class="project-title">ADHD(e)-Classified: A Graphic Pathography</h3>
+        <div class="project-byline">Khushi Patel — ENC 3482H, Honors Graphic Medicine</div>
+        <p class="project-desc">A webcomic that visualizes ADHD executive dysfunction and task-paralysis for readers who've never experienced it — built as a graphic pathography and published in the department's peer-reviewed undergraduate journal.</p>
+        <a class="project-link" href="https://convergence-rhetoric.net/9-1-1.html" target="_blank" rel="noopener">Read the full piece</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-image"><img src="images/mattessich-monster.jpg" alt="Technology of the Monster exhibit by Lindsey Mattessich" onerror="this.parentElement.innerHTML='&lt;span&gt;Screenshot coming soon&lt;/span&gt;'"></div>
+      <div class="project-body">
+        <div class="project-tag">Student Exhibit</div>
+        <h3 class="project-title">Technology of the Monster</h3>
+        <div class="project-byline">Lindsey Mattessich — ENC 3375, Rhetoric in Popular Culture</div>
+        <p class="project-desc">A curated digital exhibit investigating whether Lady Gaga's use of crutches as a performance prop is disability drag or crip reclamation — built as a rhetorical analysis with a full curatorial statement and artifact collection.</p>
+        <a class="project-link" href="https://lindsaea.wixsite.com/disabilitydrag" target="_blank" rel="noopener">View the exhibit</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-image"><img src="images/riahgrace-portfolio.jpg" alt="Riah Grace Studio portfolio" onerror="this.parentElement.innerHTML='&lt;span&gt;Screenshot coming soon&lt;/span&gt;'"></div>
+      <div class="project-body">
+        <div class="project-tag">Professional Portfolio</div>
+        <h3 class="project-title">Riah Grace Studio</h3>
+        <div class="project-byline">ENC 4379, Writing and Rhetoric Capstone</div>
+        <p class="project-desc">A live business site blending photography, brand design, and writing — proof that the skills built in this major turn into an actual professional practice, not just a class project.</p>
+        <a class="project-link" href="https://www.riahgracestudio.com/" target="_blank" rel="noopener">See the portfolio</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <p>Curious what classes make work like this possible?</p>
+    <a class="btn" href="browse_courses.html">Explore courses by interest</a>
+  </section>
+
+  <footer>
+    <div class="mark">Department of Writing &amp; Rhetoric</div>
+  </footer>
+
+</div>
+
+</body>
+</html>
