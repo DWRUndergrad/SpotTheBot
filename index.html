@@ -163,12 +163,193 @@
   .verdict.bot{ color: var(--stamp-red); }
   .verdict.bot::before{ content: "✕"; }
 
-  #evidence-quote, #evidence-verdict, #evidence-tag, #headline, #hero-sub{
-    opacity: 0;
-    transition: opacity 0.4s ease;
+  /* ---------- GAME ---------- */
+  .scorebar{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    color: var(--paper-dim);
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 32px;
+    position: relative;
+    z-index: 1;
   }
-  #evidence-quote.in, #evidence-verdict.in, #evidence-tag.in, #headline.in, #hero-sub.in{
-    opacity: 1;
+  .scorebar .score-value{ color: var(--gold); font-weight: bold; }
+
+  #game-area{ min-height: 420px; position: relative; z-index: 1; }
+
+  .evidence-card{
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 4px;
+    padding: 30px 26px;
+    position: relative;
+    box-shadow: 0 14px 32px rgba(0,0,0,0.35);
+  }
+  .evidence-card::before{
+    content: "SAMPLE";
+    position: absolute;
+    top: -11px;
+    left: 20px;
+    background: var(--ink);
+    color: var(--stamp-red);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    padding: 3px 9px;
+    border-radius: 2px;
+  }
+
+  .quote-text{
+    font-family: 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 18px;
+    line-height: 1.55;
+    text-align: center;
+    min-height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 0 24px;
+  }
+
+  .choice-row{ display: flex; gap: 14px; }
+  .choice-btn{
+    flex: 1;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: bold;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 16px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    border: 2px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    transition: transform 0.1s ease, background 0.15s ease, color 0.15s ease;
+  }
+  .choice-btn:hover{ background: var(--ink); color: var(--paper); }
+  .choice-btn:active{ transform: scale(0.97); }
+  .choice-btn:disabled{ opacity: 0.4; cursor: default; }
+  .choice-btn:disabled:hover{ background: transparent; color: var(--ink); }
+
+  .reveal-box{
+    display: none;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px dashed rgba(27,30,43,0.25);
+  }
+  .reveal-box.shown{ display: block; }
+
+  .verdict-stamp{
+    display: inline-block;
+    font-family: 'Special Elite', monospace;
+    font-size: 20px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border: 3px solid var(--stamp-red);
+    color: var(--stamp-red);
+    border-radius: 4px;
+    padding: 6px 16px;
+    transform: rotate(-3deg);
+    margin-bottom: 14px;
+  }
+  .verdict-stamp.human{
+    border-color: var(--verify-grn);
+    color: var(--verify-grn);
+    transform: rotate(2deg);
+  }
+
+  .result-tag{
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .result-tag.correct{ color: var(--verify-grn); }
+  .result-tag.wrong{ color: var(--stamp-red); }
+
+  .explain-text{
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: rgba(27,30,43,0.85);
+    margin-bottom: 20px;
+  }
+
+  .next-btn{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    color: var(--paper);
+    background: var(--ink);
+    padding: 12px 22px;
+    border-radius: 3px;
+    border: none;
+    cursor: pointer;
+  }
+  .next-btn::after{ content: "→"; }
+  .next-btn:hover{ opacity: 0.85; }
+
+  .results-card{
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 4px;
+    padding: 40px 28px;
+    text-align: center;
+    box-shadow: 0 14px 32px rgba(0,0,0,0.35);
+  }
+  .results-score{
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 52px;
+    color: var(--stamp-red);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .results-outof{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: rgba(27,30,43,0.55);
+    margin-bottom: 20px;
+  }
+  .results-msg{
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 28px;
+  }
+  .results-actions{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+  }
+  .results-actions .btn{
+    background: var(--ink);
+    color: var(--paper);
+    border: 1px solid var(--ink);
+  }
+  .results-actions .btn:hover{
+    background: transparent;
+    color: var(--ink);
+  }
+  .results-actions .btn.secondary{
+    background: transparent;
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+  }
+  .results-actions .btn.secondary:hover{
+    background: var(--ink);
+    color: var(--paper);
   }
 
   /* ---------- SECTIONS ---------- */
@@ -373,21 +554,21 @@
 </head>
 <body>
 
-<div class="wrap">
+<div class="wrap" id="top">
 
-  <!-- HERO -->
+  <!-- HERO / GAME -->
   <header class="hero">
     <div class="eyebrow">Department of Writing &amp; Rhetoric · UCF</div>
-    <div class="stamp">Case closed</div>
-    <h1 id="headline">Another one for <span>the case file.</span></h1>
-    <p class="hero-sub" id="hero-sub">That instinct for tone, rhythm, and tells is exactly what we teach. Here's where it goes next.</p>
-
-    <div class="evidence">
-      <div class="evidence-tag" id="evidence-tag">SAMPLE #04</div>
-      <p id="evidence-quote">"not to be dramatic but I think my thesis statement just had an existential crisis and so did I"</p>
-      <div class="verdict" id="evidence-verdict">CONFIRMED HUMAN — DWR Capstone student</div>
-    </div>
+    <h1>Spot the Bot</h1>
+    <p class="hero-sub">Ten real samples. Some human, some AI. Can you tell the difference?</p>
   </header>
+
+  <div class="scorebar">
+    <span id="progress-label">Sample 1 of 10</span>
+    <span>Score: <span class="score-value" id="score-label">0</span></span>
+  </div>
+
+  <div id="game-area"></div>
 
   <!-- SECTION 1 -->
   <section class="reveal">
@@ -465,102 +646,152 @@
 </div>
 
 <script>
-  // Pool of real/AI samples shown at the table. Each entry drives the
-  // hero quote, the verdict line, and which headline variant appears —
-  // a different one is picked at random every time the page loads, so
-  // it feels tied to "another card from today's deck."
-  const samples = [
+  // Fresh deck of 10 samples -- distinct from the physical cards used at
+  // the table, so people who played there see new content here too.
+  const deck = [
     {
-      id: "01",
-      quote: "I mean I can do it lol but I wish somebody had told me yesterday because I already made plans for tonight 😭",
-      verdict: "BUSTED: BOT — casual tone, emoji, mild complaint... still a bot",
-      type: "bot"
+      quote: "Pt reports the knee pain is worse going down stairs than up, denies any recent injury but mentioned she started a new Zumba class 3 weeks ago -- probably related, will reassess in 2 wks if not improved.",
+      type: "human",
+      explain: "Connects a specific detail (the new Zumba class) to a clinical conclusion -- that's logos, reasoning built from a particular cause to a particular effect, which requires someone actually listening."
     },
     {
-      id: "02",
-      quote: "I hadn't really thought about it this way until I read your post, especially the part about who gets to decide what counts as 'normal.' I think that's where the reading gets more complicated for me.",
-      verdict: "BUSTED: BOT — thoughtful, specific-sounding class discussion reply",
-      type: "bot"
+      quote: "Patient presented with mild anterior knee pain, non-traumatic in onset, symptoms consistent with patellofemoral syndrome. Recommend conservative management with activity modification and follow-up in two weeks if symptoms persist.",
+      type: "bot",
+      explain: "Confident and clinical -- it even names a real diagnosis. But it borrows the ethos of medical language without any reasoning underneath it. Nothing here reflects an actual conversation, which is exactly why notes like this shouldn't go unreviewed."
     },
     {
-      id: "03",
-      quote: "Was skeptical because honestly the pictures made it look kind of cheap, but I was wrong. It's surprisingly sturdy and the zipper doesn't catch at all, which was my main concern.",
-      verdict: "BUSTED: BOT — a review with real-sounding specifics, still a bot",
-      type: "bot"
+      quote: "I can't give you a definitive answer without seeing the actual lease, but generally in this state landlords owe 24 hours' notice before entry except in emergencies -- bring the lease Thursday and we'll go through it line by line.",
+      type: "human",
+      explain: "Appropriately hedged *and* actionable. Real advice pairs honest uncertainty -- itself a credibility move, not a weakness -- with a concrete next step."
     },
     {
-      id: "04",
-      quote: "Hi! Just circling back on this because I realized I never actually answered your question — sorry about that. Thursday should work for me. I'm pretty flexible after 2.",
-      verdict: "BUSTED: BOT — a scheduling email with a self-aware apology built in",
-      type: "bot"
+      quote: "Under most state laws, landlords must provide at least 24 hours' notice before entering a rental unit. If your landlord entered without notice, you may have grounds to pursue a claim for breach of quiet enjoyment.",
+      type: "bot",
+      explain: "Sounds authoritative and uses real legal terminology -- but that's borrowed ethos, not earned. It never asks what state you're in or for your lease. Confident generality is a shortcut, not a credential."
     },
     {
-      id: "05",
-      quote: "Maybe I'm in the minority here but I actually liked the ending? Not saying it was perfect, because there were definitely parts that dragged, but I thought the last 20 minutes made the whole thing click.",
-      verdict: "BUSTED: BOT — hedged opinion, contrarian framing, still a bot",
-      type: "bot"
+      quote: "That sounds like it's been sitting with you for a while -- when you say you 'snapped' at your sister, what do you think was underneath that in the moment? Was it more hurt, or more exhausted?",
+      type: "human",
+      explain: "Reflects the client's own word choice (\"snapped\") and builds a specific follow-up from it. That's ethos earned through evidence of actually listening, not just reacting to the general topic."
     },
     {
-      id: "06",
-      quote: "wait are we supposed to have the whole thing done by friday or just our individual sections?? because i have apparently been operating under a VERY different understanding of what's happening lol",
-      verdict: "BUSTED: BOT — group-chat panic, lowercase typing, caps for emphasis... still a bot",
-      type: "bot"
+      quote: "That makes complete sense -- you were clearly just trying to protect yourself, and anyone in that situation would have felt justified doing the same thing. Your instincts were right to be worried.",
+      type: "bot",
+      explain: "This is pathos with no logos underneath -- pure emotional relief, agreement without any reasoning about whether the instinct was actually right. Total validation feels like being heard, which is exactly what makes it easy to miss when you're upset and just want someone to say you're right."
+    },
+    {
+      quote: "Approved -- client's Q2 pay stubs show income dropped below threshold after the April layoff, verified with employer letter dated 5/2. Backdating benefits to May 1 per policy.",
+      type: "human",
+      explain: "Cites specific, dated evidence behind the decision -- logos, plainly. A traceable chain of reasoning is what accountability actually looks like when someone's benefits are on the line."
+    },
+    {
+      quote: "Based on our review of your submitted information, your application does not meet the eligibility requirements at this time. Please review the guidelines and resubmit if your circumstances change.",
+      type: "bot",
+      explain: "Sounds official -- \"based on our review\" -- but that phrase is borrowed ethos with nothing behind it. Which requirement wasn't met? A decision nobody can explain is a decision nobody can challenge."
+    },
+    {
+      quote: "According to fire department spokesperson Maria Chen, the blaze started in a second-floor unit around 4 a.m. and was contained within 40 minutes; no injuries have been reported so far.",
+      type: "human",
+      explain: "Names a specific, checkable source and concrete details. That's ethos built the right way -- through attribution someone could actually go verify."
+    },
+    {
+      quote: "Officials say the fire was brought under control within the hour, and an investigation into the cause is currently underway as authorities work to determine what happened.",
+      type: "bot",
+      explain: "\"Officials say\" borrows the ethos of sourcing without any actual attribution -- which officials, saying what, to whom? It's the rhetorical shell of journalism with none of the accountability."
     }
   ];
 
-  // Headline + subtitle pairs — rotate together, independent of which
-  // evidence sample gets shown below. None of these repeat their own
-  // subtitle's wording, so the pairing never reads as redundant.
-  const heroCopy = [
-    {
-      headline: 'There was more <span>happening there.</span>',
-      subtitle: "You weren't just guessing human or AI. You were analyzing language, credibility, audience, and persuasion. That's Writing & Rhetoric."
-    },
-    {
-      headline: "There's more <span>to it than that.</span>",
-      subtitle: "Spotting the difference was only the beginning. Learning how language builds trust, shapes decisions, and moves people? That's Writing & Rhetoric."
-    },
-    {
-      headline: 'It goes <span>deeper than detection.</span>',
-      subtitle: "AI literacy isn't about spotting the bot. It's knowing how to question what you read, trace credibility, and understand how language persuades. We teach that."
-    },
-    {
-      headline: "There's a word <span>for what you just did.</span>",
-      subtitle: "The skills you just used have a name \u2014 and you can get a degree in them. Welcome to Writing & Rhetoric."
-    },
-    {
-      headline: "You've got <span>sharp instincts.</span>",
-      subtitle: "Good instincts, detective. But the real question isn't who wrote it \u2014 it's how language earned your trust. That's where Writing & Rhetoric comes in."
-    },
-    {
-      headline: 'Not so <span>fast.</span>',
-      subtitle: "Case closed? Not quite. Who wrote it matters less than how it persuaded you. Writing & Rhetoric teaches you to investigate the language shaping what we believe and do."
-    },
-    {
-      headline: 'That was just <span>practice.</span>',
-      subtitle: "Human or AI was the game. Rhetorical judgment is the skill. Learn to analyze credibility, evidence, audience, and persuasion in a world where authorship isn't always obvious."
+  function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
     }
-  ];
+    return a;
+  }
 
-  const copyPick = heroCopy[Math.floor(Math.random() * heroCopy.length)];
-  const pick = samples[Math.floor(Math.random() * samples.length)];
+  const playOrder = shuffle(deck);
+  let current = 0;
+  let score = 0;
 
-  const headlineEl = document.getElementById('headline');
-  const subEl = document.getElementById('hero-sub');
-  const tagEl = document.getElementById('evidence-tag');
-  const quoteEl = document.getElementById('evidence-quote');
-  const verdictEl = document.getElementById('evidence-verdict');
+  const gameArea = document.getElementById('game-area');
+  const progressLabel = document.getElementById('progress-label');
+  const scoreLabel = document.getElementById('score-label');
 
-  headlineEl.innerHTML = copyPick.headline;
-  subEl.textContent = copyPick.subtitle;
-  tagEl.textContent = `SAMPLE #${pick.id}`;
-  quoteEl.textContent = `"${pick.quote}"`;
-  verdictEl.textContent = pick.verdict;
-  verdictEl.classList.toggle('bot', pick.type === 'bot');
+  function renderCard() {
+    const item = playOrder[current];
+    progressLabel.textContent = `Sample ${current + 1} of ${playOrder.length}`;
+    scoreLabel.textContent = score;
 
-  requestAnimationFrame(() => {
-    [headlineEl, subEl, tagEl, quoteEl, verdictEl].forEach(el => el.classList.add('in'));
-  });
+    gameArea.innerHTML = `
+      <div class="evidence-card">
+        <div class="quote-text">"${item.quote}"</div>
+        <div class="choice-row">
+          <button class="choice-btn" data-choice="human">Human</button>
+          <button class="choice-btn" data-choice="bot">Bot</button>
+        </div>
+        <div class="reveal-box" id="reveal-box">
+          <span class="verdict-stamp ${item.type}">${item.type === 'human' ? 'Confirmed Human' : 'Busted: Bot'}</span>
+          <span class="result-tag" id="result-tag"></span>
+          <p class="explain-text">${item.explain}</p>
+          <button class="next-btn" id="next-btn">${current + 1 < playOrder.length ? 'Next sample' : 'See your results'}</button>
+        </div>
+      </div>
+    `;
+
+    const buttons = gameArea.querySelectorAll('.choice-btn');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => handleChoice(btn.dataset.choice, item.type, buttons));
+    });
+  }
+
+  function handleChoice(choice, correctType, buttons) {
+    buttons.forEach(b => b.disabled = true);
+    const correct = choice === correctType;
+    if (correct) score++;
+
+    const resultTag = document.getElementById('result-tag');
+    resultTag.textContent = correct ? 'Correct' : 'Not quite';
+    resultTag.classList.add(correct ? 'correct' : 'wrong');
+
+    document.getElementById('reveal-box').classList.add('shown');
+    scoreLabel.textContent = score;
+
+    document.getElementById('next-btn').addEventListener('click', () => {
+      current++;
+      if (current < playOrder.length) {
+        renderCard();
+      } else {
+        renderResults();
+      }
+    });
+  }
+
+  function renderResults() {
+    progressLabel.textContent = `Finished`;
+    let msg;
+    if (score >= 8) {
+      msg = "Sharp eye. That's exactly the kind of close reading we teach in Writing & Rhetoric.";
+    } else if (score >= 5) {
+      msg = "Not bad -- but there's clearly more to learn about how language actually persuades.";
+    } else {
+      msg = "Harder than it looks, right? That's the whole point -- and exactly what we teach.";
+    }
+
+    gameArea.innerHTML = `
+      <div class="results-card">
+        <div class="results-score">${score}/${playOrder.length}</div>
+        <div class="results-outof">SAMPLES CORRECTLY IDENTIFIED</div>
+        <p class="results-msg">${msg}</p>
+        <div class="results-actions">
+          <a class="btn" href="browse_courses.html">Explore courses by interest</a>
+          <a class="btn secondary" href="#top">See more below \u2193</a>
+        </div>
+      </div>
+    `;
+  }
+
+  renderCard();
 
   const items = document.querySelectorAll('.reveal');
   const io = new IntersectionObserver((entries) => {
