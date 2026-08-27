@@ -560,7 +560,7 @@
   <header class="hero">
     <div class="eyebrow">Department of Writing &amp; Rhetoric · UCF</div>
     <h1>Spot the Bot</h1>
-    <p class="hero-sub">Ten real samples. Some human, some AI. Can you tell the difference?</p>
+    <p class="hero-sub">Real samples. Some human, some AI. Can you tell the difference?</p>
   </header>
 
   <div class="scorebar">
@@ -710,18 +710,36 @@
     return a;
   }
 
-  const playOrder = shuffle(deck);
-  let current = 0;
-  let score = 0;
+  // Pool-based rounds: 3 samples at a time, drawn from a shuffled queue that
+  // reshuffles and refills once it runs low, so play can continue indefinitely.
+  let pool = [];
+  let totalScore = 0;
+  let totalAnswered = 0;
+  let roundCorrect = 0;
+  let roundPosition = 0; // 0, 1, 2 within the current round of 3
+  const ROUND_SIZE = 3;
 
   const gameArea = document.getElementById('game-area');
   const progressLabel = document.getElementById('progress-label');
   const scoreLabel = document.getElementById('score-label');
 
+  function refillPoolIfNeeded() {
+    if (pool.length < ROUND_SIZE) {
+      pool = pool.concat(shuffle(deck));
+    }
+  }
+
+  function startRound() {
+    refillPoolIfNeeded();
+    roundPosition = 0;
+    roundCorrect = 0;
+    renderCard();
+  }
+
   function renderCard() {
-    const item = playOrder[current];
-    progressLabel.textContent = `Sample ${current + 1} of ${playOrder.length}`;
-    scoreLabel.textContent = score;
+    const item = pool[0];
+    progressLabel.textContent = `Sample ${roundPosition + 1} of ${ROUND_SIZE}`;
+    scoreLabel.textContent = totalScore;
 
     gameArea.innerHTML = `
       <div class="evidence-card">
@@ -734,7 +752,7 @@
           <span class="verdict-stamp ${item.type}">${item.type === 'human' ? 'Confirmed Human' : 'Busted: Bot'}</span>
           <span class="result-tag" id="result-tag"></span>
           <p class="explain-text">${item.explain}</p>
-          <button class="next-btn" id="next-btn">${current + 1 < playOrder.length ? 'Next sample' : 'See your results'}</button>
+          <button class="next-btn" id="next-btn">${roundPosition + 1 < ROUND_SIZE ? 'Next sample' : 'See how you did'}</button>
         </div>
       </div>
     `;
@@ -748,50 +766,54 @@
   function handleChoice(choice, correctType, buttons) {
     buttons.forEach(b => b.disabled = true);
     const correct = choice === correctType;
-    if (correct) score++;
+    if (correct) { totalScore++; roundCorrect++; }
+    totalAnswered++;
 
     const resultTag = document.getElementById('result-tag');
     resultTag.textContent = correct ? 'Correct' : 'Not quite';
     resultTag.classList.add(correct ? 'correct' : 'wrong');
 
     document.getElementById('reveal-box').classList.add('shown');
-    scoreLabel.textContent = score;
+    scoreLabel.textContent = totalScore;
 
     document.getElementById('next-btn').addEventListener('click', () => {
-      current++;
-      if (current < playOrder.length) {
+      pool.shift();
+      roundPosition++;
+      if (roundPosition < ROUND_SIZE) {
         renderCard();
       } else {
-        renderResults();
+        renderRoundSummary();
       }
     });
   }
 
-  function renderResults() {
-    progressLabel.textContent = `Finished`;
+  function renderRoundSummary() {
+    progressLabel.textContent = `Round complete`;
     let msg;
-    if (score >= 8) {
-      msg = "Sharp eye. That's exactly the kind of close reading we teach in Writing & Rhetoric.";
-    } else if (score >= 5) {
-      msg = "Not bad -- but there's clearly more to learn about how language actually persuades.";
+    if (roundCorrect === ROUND_SIZE) {
+      msg = "Perfect round. Sharp eye -- that's exactly the kind of close reading we teach in Writing & Rhetoric.";
+    } else if (roundCorrect >= 2) {
+      msg = "Solid round -- but there's clearly more to learn about how language actually persuades.";
     } else {
       msg = "Harder than it looks, right? That's the whole point -- and exactly what we teach.";
     }
 
     gameArea.innerHTML = `
       <div class="results-card">
-        <div class="results-score">${score}/${playOrder.length}</div>
-        <div class="results-outof">SAMPLES CORRECTLY IDENTIFIED</div>
+        <div class="results-score">${roundCorrect}/${ROUND_SIZE}</div>
+        <div class="results-outof">THIS ROUND &middot; ${totalScore}/${totalAnswered} OVERALL</div>
         <p class="results-msg">${msg}</p>
         <div class="results-actions">
-          <a class="btn" href="browse_courses.html">Explore courses by interest</a>
-          <a class="btn secondary" href="#top">See more below \u2193</a>
+          <button class="btn" id="play-more-btn" type="button">Play 3 more</button>
+          <a class="btn secondary" href="browse_courses.html">Done -- explore courses</a>
         </div>
       </div>
     `;
+
+    document.getElementById('play-more-btn').addEventListener('click', startRound);
   }
 
-  renderCard();
+  startRound();
 
   const items = document.querySelectorAll('.reveal');
   const io = new IntersectionObserver((entries) => {
